@@ -1,0 +1,53 @@
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+@import '@fontsource/barlow/latin-900-italic.css';
+@import '@fontsource/barlow-condensed/latin-800-italic.css';
+
+:root {
+  font-family: 'Barlow', sans-serif;
+  color: #f8fafc;
+  background: #080b10;
+  font-weight: 600;
+  --hot: #ff591b;
+  --pad: clamp(22px,4.17vw,90px);
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --scale: clamp(11px,min(1.05vw,1.81vh),24px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+body, html { margin: 0; overflow: hidden; user-select: none; overscroll-behavior: none }
+body, #ui, #stage { position: fixed; inset: 0; width: 100%; height: 100% }
+#ui { pointer-events: none; font-size: var(--scale); text-transform: uppercase }
+button, input, label, dialog { pointer-events: auto }
+button, input { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation }
+button { transition: color .15s, background-color .15s, filter .15s, border-color .15s }
+button:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 3px }
+button:hover { color: var(--hot) }
+button:active { filter: brightness(.8) }
+[hidden] { display: none !important }
+svg { display: block; flex-shrink: 0; width: 1.6em; height: 1.6em }
+h1, h2, p { margin: 0 }
+h1, h2, .display { font: italic 800 4em/.96 var(--display); letter-spacing: -.015em }
+h2 { font-size: 3em }
+em { color: var(--hot) }
+.brand { display: flex; align-items: center; font: italic 900 2.06em/.96 'Barlow',sans-serif; letter-spacing: -.04em }
+.brand img { height: .8em; margin-right: .27em }
+.glass-dialog {
+  position: fixed; margin: auto; width: min(91vw,31em); max-height: 90dvh; overflow-y: auto;
+  background: linear-gradient(132deg, #212833f7, #0c111afa); color: white; border: 1px solid #ffffff2b;
+  padding: 2em 2.4em; font-size: clamp(14px,1.24vw,21px); border-top: 3px solid var(--hot);
+}
+.glass-dialog::backdrop { background: #03070edb; backdrop-filter: blur(9px) }
+.glass-dialog h2 { margin-bottom: .52em }
+.glass-dialog p { margin-top: 1em; line-height: 1.44; text-transform: none; color: #c3cbd6 }
+#close-guide { position: absolute; top: 1.7em; right: 1.7em }
+.bindings > div { display: flex; align-items: center; padding: .52em .2em; gap: .5em; border-bottom: 1px solid #ffffff21; line-height: 1.5 }
+.bindings span { flex: 1; font-size: .82em; letter-spacing: .07em }
+.bindings b { letter-spacing: .12em; padding: .08em .52em; background: #ffffff10; border: 1px solid #ffffff3b; border-radius: 3px; font-size: .75em }
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  opacity: 0; background: #080b10; transition: opacity .24s;
+}
+body.switching::after { opacity: 1; pointer-events: auto }
+#stage { touch-action: none }
+@media (prefers-reduced-motion:reduce) { * { transition: none !important } }
