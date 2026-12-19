@@ -2,6 +2,8 @@
 
 An original, single-player arcade racer for WebGL 2 browsers. Choose any of 12 cars, then race five opponents over three laps of Port Azure, a 2.38 km street circuit that goes from sunset to night.
 
+[Read the original prompt used to build Rushline](PROMPT.md)
+
 ## Start
 
 Use Node.js 24 or newer. From this directory:
